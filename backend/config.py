@@ -39,7 +39,7 @@ class Settings(BaseSettings):
     LOG_LEVEL: str = os.getenv('LOG_LEVEL', 'info')
     
     # CORS
-    ALLOWED_ORIGINS: list = os.getenv('ALLOWED_ORIGINS', 'http://localhost:3000,http://localhost:8000').split(',')
+    ALLOWED_ORIGINS: str = os.getenv('ALLOWED_ORIGINS', 'http://localhost:3000,http://localhost:8000')
     
     # JWT/Auth
     SECRET_KEY: str = os.getenv('SECRET_KEY', 'your-secret-key-here')
