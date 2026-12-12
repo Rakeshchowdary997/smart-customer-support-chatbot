@@ -28,7 +28,7 @@ class Conversation(Base):
     created_at = Column(DateTime, default=datetime.utcnow, index=True)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
     messages = Column(JSON, default=list)
-    metadata = Column(JSON, default=dict)
+    metadata_json = Column("metadata", JSON, default=dict)
 
 class Message(Base):
     """Message model"""
@@ -41,7 +41,7 @@ class Message(Base):
     intent = Column(String, nullable=True)
     confidence = Column(Float, nullable=True)
     timestamp = Column(DateTime, default=datetime.utcnow, index=True)
-    metadata = Column(JSON, default=dict)
+    metadata_json = Column("metadata", JSON, default=dict)
 
 class KnowledgeEntry(Base):
     """Knowledge base entry model"""
@@ -68,7 +68,7 @@ class Escalation(Base):
     created_at = Column(DateTime, default=datetime.utcnow, index=True)
     resolved_at = Column(DateTime, nullable=True)
     resolved = Column(Boolean, default=False)
-    metadata = Column(JSON, default=dict)
+    metadata_json = Column("metadata", JSON, default=dict)
 
 class Feedback(Base):
     """User feedback model"""
